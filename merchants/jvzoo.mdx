@@ -283,10 +283,16 @@ Use **Footer**: an image tag in the head ends the head early in the browser, and
 
 ### The one-click upsell script and the affiliate link script
 
-JVZoo also gives you a one-click upsell script for the head of each upsell page, and affiliate managers may give you a link script that keeps the affiliate ID and tracking parameters on your buy links. Both must be in the page's `<head>`:
+JVZoo also gives you a one-click upsell script for the head of each upsell page, and affiliate managers may give you a link script that keeps the affiliate ID and tracking parameters on your buy links. Both must be in the page's `<head>`. Add each one as a tracking script, scoped to your JVZoo merchant:
 
-- On one page: the page's **Settings** → **Tracking** → **Custom Header Code**
-- On several pages: **Pages** → **Tracking Scripts** → **Create Tracking Script**, **Placement** **Head**, and pick the pages
+1. Go to **Pages** → **Tracking Scripts** and click **Create Tracking Script**
+2. Give it a **Name** and leave **Placement** on **Head**
+3. Leave **Template** empty (None, custom script) and paste the script exactly as you got it into **Tracking script**
+4. Under **Where it runs**, set **Pages** to **Specific pages** and, in **Select pages**, pick the pages it belongs on: every upsell page for the one-click script, the pages with your buy links for the link script
+5. Set **Merchant** to your JVZoo merchant, so the script runs only on pages that sell through JVZoo (the domain's merchant), never on a funnel paid through another merchant
+6. Click **Save**. The line under the form sums it up, for example "Injected on 2 pages of every domain, for merchant jvzoo"
+
+<img src="/images/merchants/jvzoo-one-click-tracking-script.png" alt="Create Tracking Script with Placement Head, the one-click script pasted, Specific pages set to two upsell pages and Merchant set to the JVZoo merchant" />
 
 <Warning>
 Do not paste a head script at the top of the page's code (or at the top of a `.ef` file, after its `efmeta` block). Page code renders inside `<body>`, so the script ends up in the body and JVZoo or the affiliate manager will report it missing. Check with your browser's **View source**: the script must sit before `</head>`.
@@ -367,7 +373,7 @@ JVZoo's team reviews your sales and upsell pages before the funnel goes live, an
     **Pass Affiliate ID to sales page** is off on that product's **Affiliates** tab in JVZoo, so no `aid` reached your page.
   </Accordion>
   <Accordion title="JVZoo says a script is missing from the head">
-    The script was pasted into the page's code, which renders into the body. Move it to **Custom Header Code** or a **Head** tracking script and check **View source**.
+    The script was pasted into the page's code, which renders into the body. Move it to a tracking script (**Pages** → **Tracking Scripts**, **Placement** **Head**, the pages it belongs on under **Specific pages**, **Merchant** set to JVZoo) and check **View source**. If the script is set up but still missing, check that the page's domain uses the JVZoo merchant: a script scoped to JVZoo does not run on a domain set to another merchant.
   </Accordion>
   <Accordion title="Pixel renders with an empty product ID">
     `{product_code_first}` reads the buy tags on the page. A page with no `[BUY=...]` or `[UPSELL=...]` tag has no product to report.
