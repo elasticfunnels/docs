@@ -261,16 +261,16 @@ JVZoo asks for its tracking image once on each sales page. The quickest way: on 
 To add it by hand instead:
 
 1. Go to **Pages** → **Tracking Scripts** and click **Create Tracking Script**
-2. Under **Template**, pick **JVZoo**
-3. Set **Placement** to **Footer** and save
-
-<img src="/images/merchants/jvzoo-pixel.png" alt="A new tracking script with the JVZoo template, Footer placement and the i.jvzoo.com image tag" />
+2. Give it a **Name** and set **Placement** to **Footer**
+3. Leave **Template** empty (None, custom script) and paste into **Tracking script** the tracking image JVZoo gives you (**Buy Buttons**, *Step 1: Tracking Image*), or the version below
+4. Under **Where it runs**, set **Pages** to **Specific pages** and, in **Select pages**, pick your sales pages (the ones with the buy buttons)
+5. Set **Merchant** to your JVZoo merchant and click **Save**
 
 ```html
 <img src='https://i.jvzoo.com/{jvz_acc_id}/{product_code_first}/{jvz_funnel_id}' border="0" width="1" height="1" />
 ```
 
-Nothing to fill in. The tokens resolve per page:
+This version has nothing to fill in. The tokens resolve per page:
 
 | Token | Resolves to |
 | --- | --- |
@@ -279,7 +279,7 @@ Nothing to fill in. The tokens resolve per page:
 | `{jvz_funnel_id}` | **JVZoo Button ID** on the funnel's domain row |
 | `{product_codes_comma}` | Every product code on the page, comma-separated |
 
-Use **Footer**: an image tag in the head ends the head early in the browser, and any head script after it is moved into the body. One pixel per page is enough; do not also paste JVZoo's image by hand.
+Use **Footer**: an image tag in the head ends the head early in the browser, and any head script after it is moved into the body. One pixel per page is enough: if **Create Tracking Pixels** is on, do not add it by hand as well.
 
 ### The one-click upsell script and the affiliate link script
 
