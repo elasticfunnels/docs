@@ -65,6 +65,7 @@ Errors on the ElasticFunnels side (a product lookup that failed inside the platf
 | Shoppers add to cart but no sales come in | Shoppers add to cart or open the checkout and no purchase is recorded. See below. |
 | Merchant postbacks are being rejected | A merchant sends sales and ElasticFunnels rejects them because a setting is missing. |
 | Checkout is failing for shoppers | Checkout submissions on your brand fail for more than one shopper and the failures are growing, or the payment processor refuses them. A single visitor or script retrying does not raise it. |
+| Paid orders are not reaching Shopify | A paid order could not be sent to Shopify, so Shopify will not ship it. See below. |
 | Sales arrive for a product code you do not have | A merchant sends a sale for a product code that is not in your products. Its fix creates the product, or links the code to one you already have. |
 | A buy link asks for a product code you do not have | Someone opens a buy link with a product code that is not in your products, so the click cannot reach checkout. It opens only when the code is used on one of your pages, or when at least 3 different visitors ask for it within 24 hours. Codes that bots try (test values like prod_999, SQL fragments, long random strings) never open an alert. Create the product, or correct the code in the link. |
 | Postbacks arrive for a different merchant account | A postback names an account that does not match your merchant. |
@@ -94,6 +95,24 @@ Open the alert to see what is behind it:
 
 If the real shoppers look normal and the last sale is recent, check your merchant's own dashboard: sales it shows that are missing here mean its postback stopped reaching ElasticFunnels.
 
+### Paid orders are not reaching Shopify
+
+This alert opens when a paid order could not be sent to your connected Shopify store, so Shopify will not ship it. You get one alert per Shopify connection for each kind of failure:
+
+- **Shopify refused the order.** Something in the order details is wrong, most often the customer's email or address. The alert opens on the first failed attempt, because sending the same order again will not help.
+- **Shopify refused our access.** The store no longer accepts the connection. This also opens on the first failed attempt.
+- **Shopify did not answer.** The store was down, timed out or limited our requests. ElasticFunnels tries the order again after 5, 15, 30, 60 and 120 minutes, and the alert opens only for an order that still failed after the last try.
+
+The alert lists up to 50 waiting orders with what Shopify said about them, and links to **Settings > Logs > Order Sync**. An unshipped order is a paid customer left waiting, so this alert becomes Critical after 6 hours.
+
+What to do:
+
+1. Open **Integrations** and check that Shopify is still connected. If Shopify refused our access, reconnect it.
+2. Open **Settings > Logs > Order Sync** (the alert links there) and read the error next to each order.
+3. If Shopify refused an order, create it in Shopify by hand with the corrected details, or ask ElasticFunnels support to correct it and send it again. For access or outage failures, ask support to resend the orders once the store is connected and answering.
+
+Each order drops off the list as soon as it reaches Shopify. When the last one is through, the alert resolves itself.
+
 ## Severity
 
 Every issue starts as a **Warning**. It becomes:
@@ -101,7 +120,7 @@ Every issue starts as a **Warning**. It becomes:
 - **Escalating** after 10 occurrences or 24 hours;
 - **Critical** after 50 occurrences or 72 hours.
 
-Problems that lose sales directly (no sales on carts, rejected postbacks, failing checkouts) become Critical after 6 hours.
+Problems that lose sales directly (no sales on carts, rejected postbacks, failing checkouts, paid orders not reaching Shopify) become Critical after 6 hours.
 
 Time only counts while the problem keeps happening. An alert that has gone quiet but is still open because its fix is waiting keeps its severity: it does not climb to Critical, or email you, just because days pass.
 
@@ -128,8 +147,8 @@ Brand owners and admins can act on an issue from its row menu or its detail page
 
 **Resolve** closes the issue. If the problem happens again later, a new issue opens. Issues also resolve on their own:
 
-- when the clearing event happens (a purchase arrives, the merchant postback works, the product is added);
-- after 24 hours with no new occurrence (7 days for integrations, ad accounts and the tax provider, which fail less often).
+- when the clearing event happens (a purchase arrives, the merchant postback works, the product is added, the waiting orders reach Shopify);
+- after 24 hours with no new occurrence (7 days for integrations, ad accounts, the tax provider and orders not reaching Shopify, which fail less often).
 
 Every acknowledge and resolve is recorded in **History** with who did it and when.
 

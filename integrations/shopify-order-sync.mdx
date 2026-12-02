@@ -189,6 +189,8 @@ Synced orders do not use these products. They still arrive as custom line items,
 
 If Shopify rejects the order or does not answer, the order is tried again up to 5 times: after 5, 15, 30, 60 and 120 minutes. A retry never creates a duplicate: if the order already exists in Shopify, ElasticFunnels uses it. After the last retry the sync is marked failed. Contact support and we can send the order again.
 
+You do not have to watch for this yourself. A paid order that cannot reach Shopify opens a [Paid orders are not reaching Shopify](/essentials/alerts#paid-orders-are-not-reaching-shopify) alert: right away when Shopify refuses the order or the connection, and after the last retry when Shopify did not answer. The alert lists the orders, and it closes on its own once they all reach Shopify.
+
 ## Finding synced orders in Shopify
 
 - **Tag filter:** Shopify Admin → **Orders** → **Filters** → **Tagged with** `ElasticFunnels`
@@ -205,7 +207,8 @@ If Shopify rejects the order or does not answer, the order is tried again up to 
     3. If it was a test order, **Send test orders** must be on.
     4. Orders paid through Shop Pay or Shopify Checkout are never synced; they are already in Shopify.
     5. With merging on, the order waits up to **Max wait (minutes)** before it is sent.
-    6. Contact support if the order still does not appear.
+    6. Open **Settings > Alerts** and **Settings > Logs > Order Sync**: a failed order shows there with Shopify's reason.
+    7. Contact support if the order still does not appear.
   </Accordion>
 
   <Accordion title='"Shopify app not set up" when connecting'>
