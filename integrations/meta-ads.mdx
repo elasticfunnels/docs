@@ -145,6 +145,28 @@ After your first sync completes, you can view your ad performance:
 3. View spend, clicks, and ROI metrics
 4. Filter by campaign, ad set, or specific ads
 
+## Scope ads to this brand
+{/* SCREENSHOT: Scope ads to this brand · integration settings or log state · desktop */}
+
+One Meta ad account often holds campaigns for more than one brand, for example an agency account or a shared account. By default this brand's reports count every campaign in the connected account, so another brand's spend can show up here.
+
+The **"Which ads belong to this brand"** section on the integration page limits the account to this brand's own campaigns. You can scope it two ways, and you can use both at once:
+
+- **Campaign name prefix** (the main lever). Add one or more prefixes, such as `GT-`. A campaign belongs to this brand when its name starts with any of them. Matching ignores letter case, so `gt-` and `GT-` behave the same. Add several prefixes when this brand's campaigns follow more than one naming pattern.
+- **Facebook Pages** (optional). Tick the Pages this brand runs ads from. A campaign also belongs to this brand when any of its ads runs on a ticked Page.
+
+A campaign is in scope when its name matches a prefix **or** one of its ads runs on a selected Page. Leave both empty to keep every campaign in the account, which is the default and matches how existing integrations already behave.
+
+As you edit the scope, a live preview shows how many of the account's campaigns the current settings keep.
+
+<Note>
+Scope changes what syncs and what you see. The Ad Campaigns report, dashboard spend, profit and ROAS, UTM performance, the "No sales matched this spend" notice, the stats API and the ef CLI all count only the campaigns in scope. Spend for campaigns outside the scope is dropped before it is written, so on the next sync it stops affecting this brand's numbers.
+</Note>
+
+<Tip>
+Conversion postbacks are not affected by scope. Each conversion is routed by the brand and the pixel that fired on the visit, so scoping the ad account changes reporting only and never which pixel a sale is sent to.
+</Tip>
+
 ## Conversion Postbacks
 {/* SCREENSHOT: Conversion Postbacks · integration settings or log state · desktop */}
 
