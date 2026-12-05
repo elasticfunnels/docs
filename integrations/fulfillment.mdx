@@ -2,7 +2,7 @@
 title: 'Fulfillment Integration'
 sidebarTitle: "Fulfillment"
 icon: "truck-fast"
-description: 'Send orders to a 3PL provider (ShipOffers or Jetpack) and reconcile cost of goods automatically.'
+description: 'Send orders to a 3PL provider (ShipOffers, Jetpack or Pronto) and reconcile cost of goods automatically.'
 ---
 
 ## Overview
@@ -19,6 +19,9 @@ The fulfillment integrations push completed orders to a 3PL (Third-Party Logisti
   </Card>
   <Card title="Jetpack Fulfillment" icon="rocket">
     Multi-hub fulfillment across 65+ warehouses with intelligent inventory distribution (Multi-Hub IQ) and carrier selection (Carrier IQ).
+  </Card>
+  <Card title="Pronto Fulfillment" icon="flask">
+    Pronto One makes supplements to order and ships them. EF sends each order with its SKUs and brings the status and tracking back.
   </Card>
   <Card title="ShipOffers COGS Reconciliation" icon="receipt">
     Automatic email-based ingestion of weekly ShipOffers cost CSVs. Updates each conversion with line-item costs so profit is correct.
@@ -90,6 +93,28 @@ An order is never sent twice. While an active automation sends orders to a fulfi
     Set Jetpack as the **Fulfillment Provider** at the merchant level, or override per product when only some products ship from Jetpack.
   </Step>
 </Steps>
+
+## Setup: Pronto
+{/* SCREENSHOT: Pronto setup · integration settings · desktop */}
+
+<Steps>
+  <Step title="Create a Generic channel in Pronto One">
+    In Pronto One, open **Channels**, click **Connect channel** and pick **Generic**. Copy the API key it shows: Pronto shows it only once.
+  </Step>
+  <Step title="Create the integration">
+    Go to **Integrations** → **Operations** → **Pronto Fulfillment**, paste the API key and save. EF checks the key with Pronto before it saves it.
+  </Step>
+  <Step title="Put Pronto's SKUs on your products">
+    Each physical product needs the SKU Pronto gave you for it. Pronto only accepts SKUs that start with your account's prefix.
+  </Step>
+  <Step title="Assign to merchants or products">
+    Set Pronto as the **Fulfillment Provider** on the merchant, or on the products it ships, or send orders to it from an automation.
+  </Step>
+</Steps>
+
+Before it sends an order, EF asks Pronto whether every SKU on it exists. If one does not, the order is held as a fulfillment error with the SKU in the message, and nothing is sent. Fix the SKU on the product and resend the order.
+
+Pronto statuses show on the order as **Processing** (received, in production or sent to the warehouse), **Shipped** with the carrier and tracking number, **Delivered** or **Cancelled**. An order can be cancelled from EF until Pronto prints its shipping label. Changing an order after it is sent is not possible: cancel it and send it again.
 
 ## SKU mapping
 {/* SCREENSHOT: SKU mapping · product detail · desktop */}
