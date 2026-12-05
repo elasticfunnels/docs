@@ -69,7 +69,7 @@ Errors on the ElasticFunnels side (a product lookup that failed inside the platf
 | Sales arrive for a product code you do not have | A merchant sends a sale for a product code that is not in your products. Its fix creates the product, or links the code to one you already have. |
 | A buy link asks for a product code you do not have | Someone opens a buy link with a product code that is not in your products, so the click cannot reach checkout. It opens only when the code is used on one of your pages, or when at least 3 different visitors ask for it within 24 hours. Codes that bots try (test values like prod_999, SQL fragments, long random strings) never open an alert. Create the product, or correct the code in the link. |
 | Postbacks arrive for a different merchant account | A postback names an account that does not match your merchant. |
-| An integration keeps failing / has gone quiet | An integration fails most of its attempts, or stops doing anything for days. |
+| An integration keeps failing / has gone quiet | An integration fails most of its attempts, or stops doing anything for days. After 7 days of failing (14 quiet) it closes and stops warning until the integration works again; see [Integration health](/integrations/integration-health). |
 | An ad account lost access | ElasticFunnels can no longer read the ad account, so spend stops importing. |
 | The tax provider keeps failing | Tax calculation keeps failing at checkout for a merchant. |
 | Suggestion | Any other recommended change for the brand, named after the change itself (for example "Set up your order emails"). Suggestions never email you; their severity comes from how urgent the change is. |
