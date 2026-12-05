@@ -488,6 +488,7 @@
                 "pages": [
                   "account/two-factor-authentication",
                   "account/passkeys",
+                  "account/notification-settings",
                   "account/cli-and-api-keys",
                   "account/cli-audiences-and-campaigns",
                   "account/cli-multilingual-sites",
