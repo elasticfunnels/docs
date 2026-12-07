@@ -28,6 +28,8 @@ Retrieve all conversions (orders) for a project.
   Product codes, comma-separated (`nmn-6-bottles,nmn-1-bottle-free`). Returns orders that contain any of them, bonus lines included. Start the value with `-` to exclude those products instead (`-nmn-6-bottles`).
 </ParamField>
 
+Each order also carries `public_order_id`, `purchased_at`, `products` (with titles), and the UTM values of the visit that led to it: `utm_source`, `utm_medium`, `utm_campaign`, `utm_term` and `utm_content`.
+
 ```bash Request
 GET /api/brands/{brand}/conversions
 ```

@@ -256,6 +256,19 @@ Open **Reports > Conversions** and click **Product** in the filter bar. Search b
 - The filter stays in the page address (`filter[product]=` followed by the product codes), so you can bookmark the view or send the link to a team member.
 - The API takes the same filter: see [Conversions](/api-reference/endpoints/conversions).
 
+## Export orders with their UTMs
+
+Each order keeps the UTM values of the visit that led to it. To get one row per order with the buyer's email, the products, the amount, the date, the order ID and the UTMs:
+
+1. Open **Reports > Conversions** and pick the date range (and any filters, such as Product).
+2. Click the columns button in the filter bar, then **Add column**, and type `UTM`.
+3. Add **UTM source**, **UTM medium**, **UTM campaign**, **UTM term** and **UTM content**. They also show in the list.
+4. Click **Export**. The CSV is emailed to you when it is ready.
+
+The export writes the columns shown in the list, and always adds the customer's email. Orders placed from a visit without UTMs have those cells empty.
+
+To pull the same data from your own tools, use the [Conversions API](/api-reference/endpoints/conversions): every order it returns carries `utm_source`, `utm_medium`, `utm_campaign`, `utm_term` and `utm_content`.
+
 ## Common Questions
 {/* SCREENSHOT: Common Questions · report chart, filters, or metric card · desktop */}
 
