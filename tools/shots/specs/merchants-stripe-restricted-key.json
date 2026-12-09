@@ -1,0 +1,62 @@
+{
+  "out": "images/merchants/stripe-restricted-key-permissions.png",
+  "alt": "Stripe merchant settings: a restricted key pasted into Production secret key, and the save naming the permissions it is missing",
+  "capture": {
+    "path": "/{brand}/merchants/201/detail",
+    "viewport": {
+      "width": 1440,
+      "height": 1150
+    },
+    "waitFor": "[id=\"credentials.secret_key\"]",
+    "fixtures": [
+      {
+        "url": "/api/brands/{brand}/merchants/201$",
+        "file": "tools/shots/fixtures/merchants-stripe/merchant.json"
+      },
+      {
+        "url": "/api/brands/{brand}/merchants/201$",
+        "method": "PUT",
+        "status": 422,
+        "file": "tools/shots/fixtures/merchants-stripe/save-missing-permissions.json"
+      }
+    ],
+    "actions": [
+      {
+        "fill": "[id=\"credentials.secret_key\"]",
+        "value": "rk_live_EXAMPLE_KEY"
+      },
+      {
+        "click": "[data-testid=\"merchants.detail.save\"]",
+        "wait": 1200
+      },
+      {
+        "scroll": "[id=\"credentials.secret_key\"]"
+      }
+    ],
+    "crop": "main",
+    "cropPad": 0,
+    "hide": [
+      "[aria-live=\"assertive\"]",
+      "[data-testid=\"merchants.settings.stripe-descriptor\"]"
+    ]
+  },
+  "maxWidth": 760,
+  "calloutWidth": 230,
+  "annotations": [
+    {
+      "selector": "[id=\"credentials.secret_key\"]",
+      "title": "Production secret key",
+      "text": "An sk_live_ secret key or an rk_live_ restricted key"
+    },
+    {
+      "selector": "text=missing these permissions",
+      "title": "Missing permissions",
+      "text": "Add these to the key in Stripe, then save again"
+    },
+    {
+      "selector": "[data-testid=\"merchants.detail.save\"]",
+      "title": "Save",
+      "text": "Checks the key with Stripe"
+    }
+  ]
+}

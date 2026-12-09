@@ -1,0 +1,55 @@
+---
+title: 'Stripe keys'
+description: 'Which Stripe keys to paste into a Stripe merchant: a secret key or a restricted key, and the permissions a restricted key needs.'
+---
+
+A Stripe merchant needs two keys per mode: a **secret key** that ElasticFunnels uses to charge, refund and set up webhooks, and a **publishable key** for the card form on your checkout. You find both in Stripe under **Developers** → **API keys**.
+
+---
+
+## Secret key or restricted key
+
+The **Production secret key** field takes either:
+
+- your **secret key**, which starts with `sk_live_` (`sk_test_` for the sandbox field), or
+- a **restricted key**, which starts with `rk_live_` (`rk_test_` for the sandbox field). Stripe often offers this one first.
+
+A publishable key (`pk_live_`) does not work here; it goes in **Production publishable key**.
+
+---
+
+## Permissions a restricted key needs
+
+A restricted key can only do what you allowed when you created it. Give it these permissions in Stripe:
+
+| Permission | Access | What ElasticFunnels uses it for |
+|---|---|---|
+| PaymentIntents | Write | Charging the order and one-click upsells |
+| Customers | Write | Saving the buyer so upsells and renewals can charge again |
+| PaymentMethods | Write | Attaching the card to the buyer |
+| Checkout Sessions | Write | Checkouts that send the buyer to a Stripe-hosted payment page |
+| Refunds | Write | Refunds you make from ElasticFunnels |
+| Webhook Endpoints | Write | Setting up the webhook that sends refunds and chargebacks to your reports |
+| Payment Method Domains | Write | Apple Pay and Google Pay on your checkout domains |
+| Charges | Read | Reading the result of a payment |
+| Balance | Read | Checking the key and the Stripe API version |
+| Balance Transactions | Read | Stripe's fee on each order |
+
+**Subscriptions (Write)** is only needed if you manage Stripe Billing subscriptions from ElasticFunnels. Subscriptions sold through your ElasticFunnels checkout are billed by ElasticFunnels and do not need it.
+
+---
+
+## What happens when you save
+
+When you press **Save**, ElasticFunnels checks the key with Stripe. Nothing is charged or created.
+
+<img src="/images/merchants/stripe-restricted-key-permissions.png" alt="Stripe merchant settings: a restricted key pasted into Production secret key, and the save naming the permissions it is missing" />
+
+- **The key works:** the merchant saves, and ElasticFunnels sets up its webhook in Stripe.
+- **A restricted key is missing permissions:** the error under the field names each one. Add them to the key in Stripe (**Developers** → **API keys**, then edit the key) and save again. You keep the same key.
+- **Stripe did not accept this key:** the key was mistyped, deleted or rolled in Stripe. Copy it again.
+- **Paste your production secret key:** the field was empty when you saved.
+
+<Info>
+Only the keys for the mode you are in are required. With **Live Mode** on, the sandbox keys can stay empty.
+</Info>

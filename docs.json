@@ -202,6 +202,7 @@
                 "icon": "building-columns",
                 "pages": [
                   "guides/how-to-set-up-a-new-merchant",
+                  "merchants/stripe",
                   "merchants/high-risk-and-merchant-accounts",
                   "merchants/postback-urls",
                   "merchants/test-merchant",

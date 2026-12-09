@@ -70,7 +70,7 @@ function appRoute(origin, { accessKey, fixtures = [], allowPost = [] }) {
     const u = new URL(req.url());
     if (u.origin !== origin) return route.continue();
     const fx = fixtures.find((f) => (f.method || "GET") === req.method() && f.re.test(u.pathname + u.search));
-    if (fx) return route.fulfill({ status: 200, contentType: "application/json", body: fx.body });
+    if (fx) return route.fulfill({ status: fx.status, contentType: "application/json", body: fx.body });
     if (req.method() !== "GET" && req.method() !== "HEAD" && !allowPost.some((r) => r.test(req.url()))) {
       console.warn(`  blocked ${req.method()} ${req.url().replace(origin, "")}`);
       return route.fulfill({ status: 204, body: "" });
@@ -118,7 +118,7 @@ async function capture(browser, spec, ctx) {
   const allowPost = (c.allowPost || []).map((r) => new RegExp(r));
   // Fixtures: a GET whose path+query matches answers with fictional JSON, for screens the demo seed has no data for.
   // `"method": "POST"` answers a read-only lookup the app sends as a POST (it never reaches the app).
-  const fixtures = (c.fixtures || []).map((f) => ({ re: new RegExp(fill(f.url, ctx)), method: (f.method || "GET").toUpperCase(), body: fs.readFileSync(path.resolve(ROOT, f.file), "utf8") }));
+  const fixtures = (c.fixtures || []).map((f) => ({ re: new RegExp(fill(f.url, ctx)), method: (f.method || "GET").toUpperCase(), status: f.status || 200, body: fs.readFileSync(path.resolve(ROOT, f.file), "utf8") }));
   // The portal signs in with its own cookie: no access key there.
   await context.route("**/*", appRoute(origin, { accessKey: portal ? null : ctx.access_key, fixtures, allowPost }));
   const page = await context.newPage();

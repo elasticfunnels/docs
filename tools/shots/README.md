@@ -55,6 +55,7 @@ the app. Run the runtime locally against the dev database, with a demo portal on
 - Portal requests carry no access key. Stats come from fixtures (`tools/shots/fixtures/affiliate-portal/`), since
   the local runtime has no click or conversion data.
 - A fixture with `"method": "POST"` answers a write with fictional JSON (the write never reaches the server),
+- `"status": 422` (default 200) answers with that status, e.g. a save that fails validation so the error under a field shows.
   e.g. the sign-up step that has to succeed before the verification screen shows.
 
 ## Spec: a UI screen

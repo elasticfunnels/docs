@@ -1,0 +1,8 @@
+{
+ "message": "This restricted key is missing these permissions: Refunds: Write, Webhook Endpoints: Write. Add them to the key in Stripe (Developers > API keys), then save again.",
+ "errors": {
+  "credentials.secret_key": [
+   "This restricted key is missing these permissions: Refunds: Write, Webhook Endpoints: Write. Add them to the key in Stripe (Developers > API keys), then save again."
+  ]
+ }
+}
