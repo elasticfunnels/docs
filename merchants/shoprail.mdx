@@ -1,0 +1,85 @@
+---
+title: 'Shoprail'
+icon: "store"
+description: 'Sell through your Shoprail checkout: turn Shoprail on for your organization, add the merchant, map your products to Shoprail offers, add the signed webhook, and send buyers to Shoprail from your pages'
+---
+
+<Note>
+Shoprail is available on request. It is turned on per organization by the ElasticFunnels team; until then it does not appear in your merchant list. Ask support to enable it for your organization.
+</Note>
+
+Shoprail is a hosted checkout with its own upsell funnels and affiliate program. Your ElasticFunnels pages stay where they are; buy buttons send the buyer to your Shoprail checkout with their click code attached, Shoprail takes the payment, and a signed webhook records each sale, upsell, rebill, refund and chargeback as an order in ElasticFunnels.
+
+## Checklist
+
+1. [Shoprail turned on for your organization](#step-1-get-shoprail-turned-on)
+2. [The Shoprail merchant](#step-2-create-the-shoprail-merchant) with your Shoprail brand nickname
+3. [Your products](#step-3-match-your-products-to-shoprail-offers), each matched to its Shoprail offer
+4. [The webhook in Shoprail](#step-4-add-the-webhook-in-shoprail), with its signing secret pasted into the merchant
+5. [A test order](#step-5-test-the-connection) placed in Shoprail test mode
+6. [Buy links on your pages](#step-6-buy-links-on-your-pages)
+
+## Step 1: Get Shoprail turned on
+
+Ask the ElasticFunnels team to enable Shoprail for your organization. Once it is on, **Shoprail** shows in the gateway list under **Settings** → **Merchants**. If it is turned off later, a Shoprail merchant you already created keeps working.
+
+## Step 2: Create the Shoprail merchant
+
+1. Go to **Settings** → **Merchants** and click **Create Merchant**
+2. Pick **Shoprail** as the gateway and give the merchant a name
+3. **Account ID**: your Shoprail brand nickname, the `brand=` value in your Shoprail checkout links
+4. **Shoprail checkout domain** (optional): leave it empty. Shoprail checkouts run on `app.shoprail.co`, which ElasticFunnels uses when the field is empty. Fill it in only if Shoprail gives you your own checkout domain.
+5. **Shoprail offer code** (optional): fill it in only when all your products are packages of one Shoprail offer. Leave it empty when each product is its own offer, which is what Shoprail's import from ElasticFunnels creates.
+6. Save. Paste the **Webhook signing secret** later, in Step 4.
+
+New Shoprail merchants have **Deduplicate Orders** on.
+
+## Step 3: Match your products to Shoprail offers
+
+If you brought your products into Shoprail with its import from ElasticFunnels, there is nothing to do here: each product became a Shoprail offer with the same code in lower case, and buy buttons use that code.
+
+For a product whose Shoprail offer has a different code:
+
+1. Go to **Settings** → **Products** and open the product
+2. On the **Merchants** tab, enter the offer code in your Shoprail merchant's **Product ID** field. To pick one package of the offer, write `offer:package`, for example `respilean:3-bottles`
+3. Click **Save**
+
+If you filled in **Shoprail offer code** on the merchant, the **Product ID** is the package of that offer instead. Incoming orders are matched on the Shoprail item code, so a product whose code matches is found either way.
+
+## Step 4: Add the webhook in Shoprail
+
+In ElasticFunnels, click **Postback Setup** on the Shoprail merchant's row and copy the postback URL. Then, in Shoprail:
+
+1. Open **Settings** → **Integrations** → **Webhooks** and add a webhook
+2. Pick the **Funnel builder** preset (JSON) and paste the postback URL. New webhooks send payload version 2, which is what ElasticFunnels reads.
+3. Turn on **Include buyer details**, so orders carry the buyer's email and name
+4. Select the sale, upsell, downsell, rebill, refund and chargeback events, then save
+5. Copy the signing secret Shoprail shows and paste it into the merchant's **Webhook signing secret** in ElasticFunnels
+
+ElasticFunnels checks the `X-Shoprail-Signature` on every call and refuses one that is unsigned, wrongly signed or more than five minutes old. While you rotate the secret in Shoprail, both signatures are accepted; paste the new secret into the merchant once rotation starts. Retried calls carry the same event id and are recorded once.
+
+What lands in ElasticFunnels:
+
+| Shoprail event | In ElasticFunnels |
+| --- | --- |
+| Order paid, upsell or downsell accepted | An order on the matching product (upsells marked as upsells) |
+| Rebill succeeded | A rebill order |
+| Refund issued | A refund against the original order, partial refunds included |
+| Chargeback opened | A chargeback against the original order |
+| Payment declined, rebill failed, abandon | An attempt, not an order |
+
+## Step 5: Test the connection
+
+Place an order on your Shoprail checkout in test mode, or click **Send a test** on the webhook in Shoprail. The order shows in ElasticFunnels marked as a test, and the merchant's row changes from **Needs Setup** to **Verified**.
+
+## Step 6: Buy links on your pages
+
+Buy buttons on pages of a domain whose merchant is Shoprail link to:
+
+```
+https://app.shoprail.co/checkout?brand=<brand nickname>&o=<offer code>&p=<package>
+```
+
+`p` is left out when the product uses the offer's default package.
+
+ElasticFunnels adds the visitor's click code (`tid` on your own traffic, `subid5` unless the link already set it). When a visitor arrives with a Shoprail affiliate link, its `lc_click` token is passed on so Shoprail credits its affiliate, and the visitor's own sub ids are kept as they are.
