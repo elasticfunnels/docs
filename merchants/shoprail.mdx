@@ -47,13 +47,14 @@ If you filled in **Shoprail offer code** on the merchant, the **Product ID** is 
 
 ## Step 4: Add the webhook in Shoprail
 
-In ElasticFunnels, click **Postback Setup** on the Shoprail merchant's row and copy the postback URL. Then, in Shoprail:
+In ElasticFunnels, open the Shoprail merchant: its **Postback URL** is shown above **Webhook signing secret**, with a **Copy** button (the merchant list's row menu also has **Copy Postback URL**). Until a secret is saved, the merchant shows a warning and refuses Shoprail's calls. Then, in Shoprail:
 
-1. Open **Settings** → **Integrations** → **Webhooks** and add a webhook
+1. Open **Install** → **Order webhooks** and add a webhook
 2. Pick the **Funnel builder** preset (JSON) and paste the postback URL. New webhooks send payload version 2, which is what ElasticFunnels reads.
 3. Turn on **Include buyer details**, so orders carry the buyer's email and name
 4. Select the sale, upsell, downsell, rebill, refund and chargeback events, then save
-5. Copy the signing secret Shoprail shows and paste it into the merchant's **Webhook signing secret** in ElasticFunnels
+5. Copy the signing secret Shoprail shows and paste it into the merchant's **Webhook signing secret** in ElasticFunnels, then save the merchant
+6. Use **Send a test event** in Shoprail. If ElasticFunnels refuses it, the answer says why: no secret saved, a wrong secret, or a timestamp more than five minutes off
 
 ElasticFunnels checks the `X-Shoprail-Signature` on every call and refuses one that is unsigned, wrongly signed or more than five minutes old. While you rotate the secret in Shoprail, both signatures are accepted; paste the new secret into the merchant once rotation starts. Retried calls carry the same event id and are recorded once.
 
