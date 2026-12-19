@@ -1,6 +1,6 @@
 ---
 title: 'EF API (window.ef)'
-description: 'Use the global ef object in client scripts and on the page — tags, visibility, next step, and delays.'
+description: 'Use the global ef object in client scripts and on the page: tags, visibility, next step, delays and ad pixel events.'
 ---
 
 The **`window.ef`** object is available on every funnel page. Use it in **Client script** nodes, in inline scripts, or anywhere on the page to work with tags, visibility, flow control, and timing — without loading the full funnel engine.
@@ -23,6 +23,9 @@ The **`window.ef`** object is available on every funnel page. Use it in **Client
   </Card>
   <Card title="Cart" icon="cart-shopping" href="#cart">
     Run a callback when a product is added to the cart with <code>ef.onAddToCart()</code>.
+  </Card>
+  <Card title="Ad pixel events" icon="bullseye" href="#ad-pixel-events">
+    Send a standard event such as Lead to every connected pixel with <code>ef.track()</code>.
   </Card>
 </CardGroup>
 
@@ -271,6 +274,53 @@ window.addEventListener('ef:add-to-cart', function(e) {
 
 ---
 
+## Ad pixel events
+
+### ef.track(eventName, data, options)
+
+Sends a standard ad event to every pixel connected to the brand (Meta, TikTok and Google Analytics) in one call. Each call gets one event ID that is shared by all pixels (Meta `eventID`, TikTok `event_id`), so a server event with the same ID is counted once.
+
+```javascript
+// A lead worth 10 USD
+ef.track('Lead', { value: 10, currency: 'USD' });
+
+// Send it once per page view, with your own event ID
+ef.track('CompleteRegistration', {}, { eventId: 'reg-48213', once: true });
+```
+
+- **eventName**: one of `AddPaymentInfo`, `AddToCart`, `AddToWishlist`, `CompleteRegistration`, `Contact`, `CustomizeProduct`, `Donate`, `FindLocation`, `InitiateCheckout`, `Lead`, `Schedule`, `Search`, `StartTrial`, `SubmitApplication`, `Subscribe`, `ViewContent`.
+- **data** (optional): event parameters such as `value` and `currency`.
+- **options** (optional): `eventId` sets the event ID yourself; `once: true` sends the event only the first time it is called on the page.
+
+Returns the event ID, or `false` when the name is refused. `Purchase` is always refused, because ElasticFunnels sends the purchase itself.
+
+Each pixel gets the event under its own name:
+
+| `ef.track` name | TikTok | Google Analytics |
+|-----------------|--------|------------------|
+| `Lead`, `SubmitApplication` | `SubmitForm` | `generate_lead` |
+| `InitiateCheckout` | `InitiateCheckout` | `begin_checkout` |
+| `AddPaymentInfo` | `AddPaymentInfo` | `add_payment_info` |
+| `CompleteRegistration` | `CompleteRegistration` | `sign_up` |
+| `ViewContent` | `ViewContent` | `view_item` |
+| `Search` | `Search` | `search` |
+| `AddToCart` | `AddToCart` | `add_to_cart` |
+| `AddToWishlist` | `AddToWishlist` | `add_to_wishlist` |
+
+Meta gets every event under the name you pass.
+
+<Tip>
+Safe to call before the page script has loaded. Early calls wait and are sent once it is ready.
+</Tip>
+
+<Note>
+Checkout pages already send `InitiateCheckout` on load and `AddPaymentInfo` when the buyer submits the form (see [Checkout events in the browser](/integrations/meta-ads#checkout-events-in-the-browser)). Don't send those again from the checkout, or they count twice.
+</Note>
+
+Internal page events (video progress, a modal shown, a split test view, a package selected) are never sent to ad pixels. Interactions you set up as a **custom event**, and cart adds, are.
+
+---
+
 ## Client script examples
 
 **Wait for an element, then continue:**
@@ -336,3 +386,4 @@ Add `data-ef-add-tag="tagname"` to a link or button (or to a parent component wi
 | `ef.onCta(callback)` | Run callback when video CTA is shown; returns unsubscribe. |
 | `ef.getVideoProgress()` | Returns `{ currentTime, duration, percent }` for the main video. |
 | `ef.onAddToCart(callback)` | Run callback when a product is added to the cart (client cart or `/b` buy links); returns unsubscribe. Also dispatches an `ef:add-to-cart` window event. |
+| `ef.track(eventName, data?, options?)` | Send a standard ad event to every connected pixel with one shared event ID; returns the ID, or `false` for a refused name. |

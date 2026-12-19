@@ -64,6 +64,13 @@ Tick **Your page script calls it**, then call `ef.goal()` with the key from your
 
 `ef.goal()` is safe to call as soon as the page starts loading. Calls made before the tracking script is ready wait and are sent once it is.
 
+A goal is counted in your ElasticFunnels reports. To also send a standard event such as `Lead` to your ad pixels (Meta, TikTok, Google Analytics), call [`ef.track()`](/funnels/ef-api#ad-pixel-events) next to it:
+
+```javascript
+ef.goal('quiz_completed');
+ef.track('Lead');
+```
+
 ### A visitor opens a page
 
 Tick **A visitor opens a page** and enter the text the URL must contain in **Page URL contains**. There is no code to add: every page view in the project is checked, and a view whose URL contains the text counts the goal.

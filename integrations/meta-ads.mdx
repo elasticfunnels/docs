@@ -245,6 +245,37 @@ With several connections:
 
 When you add a connection (or switch one on, or change its pixel), the sales from the last 7 days that belong to it are sent to its pixel. Meta doesn't accept older sales.
 
+### Browser pixel on pages
+
+A Meta Conversions API connection sends sales from our servers. To also load its pixel in the visitor's browser on your pages, turn on **Browser pixel on pages** on the connection and save. It is off by default.
+
+<img src="/images/integrations/meta-capi-browser-pixel.png" alt="The Meta Conversions API connection form with the Pixel ID, the access token and the Browser pixel on pages switch turned on" />
+
+With the switch on, the browser pixel sends PageView, InitiateCheckout, AddPaymentInfo and Purchase with the same event IDs the Conversions API uses, so Meta counts each event once.
+
+Leave it off when the pixel already loads another way, through a Meta Ads connection or a tracking script. Otherwise the pixel loads twice and every event counts twice.
+
+### Checkout events in the browser
+
+ElasticFunnels checkout pages send two events to every ad pixel connected to the brand (Meta, TikTok and Google Analytics):
+
+| When | Meta and TikTok | Google Analytics |
+|------|-----------------|------------------|
+| The checkout page loads (once) | `InitiateCheckout` | `begin_checkout` |
+| The buyer submits a valid form (once) | `AddPaymentInfo` | `add_payment_info` |
+
+Value, currency and product IDs come from the checkout. You don't need to add anything.
+
+<Warning>
+If you added your own tracking script that calls `fbq('track', 'InitiateCheckout')` on the checkout, remove it. Otherwise Meta counts every checkout twice.
+</Warning>
+
+To send other standard events from your own page code, use [`ef.track()`](/funnels/ef-api#ad-pixel-events).
+
+### Paused connections and the pixel
+
+A connection you pause stops loading its browser pixel on your pages. A connection that was switched off by an error, such as an expired access token, keeps loading its pixel and shows **Needs attention** until you fix it.
+
 ## Connection Status & Health
 {/* SCREENSHOT: Connection Status & Health · integration settings or log state · desktop */}
 

@@ -1,0 +1,44 @@
+{
+  "out": "images/integrations/meta-capi-browser-pixel.png",
+  "alt": "The Meta Conversions API connection form with the Pixel ID, the access token and the Browser pixel on pages switch turned on",
+  "capture": {
+    "path": "/{brand}/integrations/meta_capi/9103",
+    "viewport": {
+      "width": 1440,
+      "height": 1300
+    },
+    "waitFor": "[data-testid*='meta-capi-browser-pixel']",
+    "fixtures": [
+      {
+        "url": "/api/brands/\\d+/integrations/9103$",
+        "file": "tools/shots/fixtures/meta-capi/browser-pixel.json"
+      }
+    ],
+    "crop": {
+      "x": 276,
+      "y": 232,
+      "width": 756,
+      "height": 636
+    }
+  },
+  "maxWidth": 760,
+  "calloutWidth": 220,
+  "annotations": [
+    {
+      "selector": "[data-testid*='meta-capi-pixel-id']",
+      "title": "Pixel (dataset) ID",
+      "text": "The pixel events are sent to"
+    },
+    {
+      "selector": "[data-testid*='meta-capi-access-token']",
+      "title": "Access token",
+      "text": "Lets our servers send events",
+      "side": "right"
+    },
+    {
+      "selector": "[data-testid*='meta-capi-browser-pixel']",
+      "title": "Browser pixel on pages",
+      "text": "Loads this pixel on your pages"
+    }
+  ]
+}

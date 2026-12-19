@@ -1,0 +1,26 @@
+{
+ "id": 9103,
+ "name": "Acme Health pixel",
+ "integration": "meta_capi",
+ "status": "active",
+ "pausable": true,
+ "pausable_group": null,
+ "config": {
+  "pixel_id": "1234567890123456",
+  "access_token": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
+  "test_event_code": "",
+  "event_source_url": "",
+  "send_customer_data": true,
+  "browser_pixel": true,
+  "upsell_event": "purchase",
+  "upsell_event_name": "",
+  "merchant_ids": []
+ },
+ "last_sync_at": null,
+ "sync_status": "pending",
+ "sync_error": null,
+ "sync_stats": null,
+ "behaviour": { "acts": [], "used_by": [], "sync": false, "inbound": false, "log": null, "classes": ["A"] },
+ "health": { "last_event_at": null, "last_success_at": null, "last_error_at": null, "last_error": null, "events_24h": 0, "errors_24h": 0 },
+ "linked_merchants": []
+}
