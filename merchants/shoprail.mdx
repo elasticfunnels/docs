@@ -30,7 +30,7 @@ Ask the ElasticFunnels team to enable Shoprail for your organization. Once it is
 1. Go to **Settings** → **Merchants** and click **Create Merchant**
 2. Pick **Shoprail** as the gateway and give the merchant a name
 3. **Shoprail username**: the `brand=` value in your Shoprail checkout links. It is the only Shoprail id the merchant needs.
-4. **Tracking snippet key** (optional): see [Step 8](#step-8-the-affiliate-tracking-snippet).
+4. **Tracking snippet key** (required): the `data-brand` value of your Shoprail tracking snippet, see [Step 8](#step-8-the-affiliate-tracking-snippet). The merchant does not save without it.
 5. Save. Paste the **Webhook signing secret** later, in Step 4.
 
 New Shoprail merchants have **Deduplicate Orders** on.
@@ -116,4 +116,4 @@ The step token is passed on from the page address when it is there; Shoprail als
 
 ## Step 8: The affiliate tracking snippet
 
-Shoprail credits its affiliates through a tracking snippet on your pages. Copy the `data-brand` value of the snippet in Shoprail (**Install** → **Add the tracking snippet**) and paste it into the merchant's **Tracking snippet key**. Every page whose merchant is Shoprail then loads the snippet, so you do not add it as a tracking script yourself. The snippet also carries the affiliate click on to your buy links. The key is public; it is not a password.
+Shoprail credits its affiliates through a tracking snippet on your pages. Copy the `data-brand` value of the snippet in Shoprail (**Install** → **Add the tracking snippet**) and paste it into the merchant's **Tracking snippet key**. Every page whose merchant is Shoprail then loads the snippet, so you do not add it as a tracking script yourself. The snippet also carries the affiliate click on to your buy links. The key is public; it is not a password. It is required: without it, a buyer who opens another page before buying loses the affiliate's click, and the affiliate is not paid.
