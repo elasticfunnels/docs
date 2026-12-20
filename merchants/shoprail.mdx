@@ -1,7 +1,7 @@
 ---
 title: 'Shoprail'
 icon: "store"
-description: 'Sell through your Shoprail checkout: turn Shoprail on for your organization, add the merchant, map your products to Shoprail offers, add the signed webhook, and send buyers to Shoprail from your pages'
+description: 'Sell through your Shoprail checkout: turn Shoprail on for your organization, add the merchant, map your products to Shoprail offers, add the signed webhook, send buyers to Shoprail from your pages, and run one-click upsells on your own upsell pages'
 ---
 
 <Note>
@@ -18,6 +18,8 @@ Shoprail is a hosted checkout with its own upsell funnels and affiliate program.
 4. [The webhook in Shoprail](#step-4-add-the-webhook-in-shoprail), with its signing secret pasted into the merchant
 5. [A test order](#step-5-test-the-connection) placed in Shoprail test mode
 6. [Buy links on your pages](#step-6-buy-links-on-your-pages)
+7. [Upsell pages](#step-7-upsell-pages-in-your-shoprail-funnel) as steps of your Shoprail funnel
+8. [The affiliate tracking snippet](#step-8-the-affiliate-tracking-snippet) key in the merchant
 
 ## Step 1: Get Shoprail turned on
 
@@ -28,13 +30,14 @@ Ask the ElasticFunnels team to enable Shoprail for your organization. Once it is
 1. Go to **Settings** → **Merchants** and click **Create Merchant**
 2. Pick **Shoprail** as the gateway and give the merchant a name
 3. **Shoprail username**: the `brand=` value in your Shoprail checkout links. It is the only Shoprail id the merchant needs.
-4. Save. Paste the **Webhook signing secret** later, in Step 4.
+4. **Tracking snippet key** (optional): see [Step 8](#step-8-the-affiliate-tracking-snippet).
+5. Save. Paste the **Webhook signing secret** later, in Step 4.
 
 New Shoprail merchants have **Deduplicate Orders** on.
 
 ## Step 3: Match your products to Shoprail offers
 
-If you brought your products into Shoprail with its import from ElasticFunnels, there is nothing to do here: each product became a Shoprail offer with the same code in lower case, and buy buttons use that code.
+If each product has a Shoprail offer with the same code (in lower case), there is nothing to do here: buy buttons use that code.
 
 For a product whose Shoprail offer has a different code:
 
@@ -82,3 +85,27 @@ https://app.shoprail.co/checkout?brand=<Shoprail username>&o=<offer code>&p=<pac
 `p` is left out when the product uses the offer's default package.
 
 ElasticFunnels adds the visitor's click code (`tid` on your own traffic, `subid5` unless the link already set it). When a visitor arrives with a Shoprail affiliate link, its `lc_click` token is passed on so Shoprail credits its affiliate, and the visitor's own sub ids are kept as they are.
+
+## Step 7: Upsell pages in your Shoprail funnel
+
+Shoprail runs the upsells after its checkout. Your upsell and downsell pages can stay on your ElasticFunnels domain:
+
+1. In Shoprail, set each upsell or downsell step's page to the ElasticFunnels page, for example `https://yourdomain.com/upsell-1`. Shoprail sends the buyer there after the payment, with a step token (`lc_t`) in the address.
+2. On that page, use the usual `[UPSELL=CODE]` (or `[DOWNSELL=CODE]`) link for the yes button and `[UPSELL_DECLINE]` for the no thanks link.
+
+On pages whose merchant is Shoprail, those links stay on your domain and send the buyer on to Shoprail:
+
+```
+Yes: https://app.shoprail.co/u/accept?product=<product code>&lc_t=<step token>
+No:  https://app.shoprail.co/u/decline?lc_t=<step token>
+```
+
+With **Use Direct Links** on the merchant, the page carries the Shoprail links themselves. A buyer who came from your Shoprail checkout is never sent to a second checkout.
+
+The step token is passed on from the page address when it is there; Shoprail also remembers it in the buyer's browser for 30 minutes. A yes charges the card from the first order in one click and adds the item to that order; buyers in the EU, the EEA and the UK confirm once more on Shoprail's page, as the law there requires. Shoprail then sends the buyer to the next step you set.
+
+`<product code>` is the product's code in lower case, or its Shoprail **Product ID** when that is a plain product code (an `offer:package` value is only used for buy links). The Shoprail step must offer that product; if it does not, Shoprail shows that the offer has ended and charges nothing.
+
+## Step 8: The affiliate tracking snippet
+
+Shoprail credits its affiliates through a tracking snippet on your pages. Copy the `data-brand` value of the snippet in Shoprail (**Install** → **Add the tracking snippet**) and paste it into the merchant's **Tracking snippet key**. Every page whose merchant is Shoprail then loads the snippet, so you do not add it as a tracking script yourself. The key is public; it is not a password.
