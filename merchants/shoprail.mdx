@@ -88,7 +88,17 @@ https://app.shoprail.co/checkout?brand=<Shoprail username>&p=<product code>&f=<S
 2. In **Shoprail funnel code**, enter the code of the Shoprail funnel (Shoprail → **Funnels**)
 3. Save
 
-The field shows on every domain row when the brand has a Shoprail merchant. Without a code the buy link has no `f`, and Shoprail runs no upsells after the checkout.
+The field shows on every domain row when the brand has a Shoprail merchant. Without a code, ElasticFunnels runs the funnel and Shoprail only takes the payment (see below).
+
+### Let ElasticFunnels run the funnel
+
+Leave **Shoprail funnel code** empty and your ElasticFunnels funnel runs the upsells, with no funnel in Shoprail:
+
+1. In Shoprail, add your page domain under **Settings** → **Domains** → **Your funnel pages** (the exact host, for example `yourdomain.com`). Shoprail only sends buyers back to hosts listed there or to its verified domains; for any other host the buyer stays on the Shoprail thank-you page.
+2. The buy link carries `next=`, the address of your funnel's next step. After paying, the buyer comes back to that step with the order and a short-lived token.
+3. On your upsell pages, the `[UPSELL=CODE]` yes link adds the product to the same order on the same card, then moves the buyer on along the funnel's yes path. The `[UPSELL_DECLINE]` link follows the funnel's no path, and Shoprail is not called.
+
+Keep **Use Direct Links** off on the merchant in this setup: the direct Shoprail link has no next step, so the buyer would stop on the Shoprail thank-you page. Each upsell is booked as its own order, linked to the first one.
 
 ElasticFunnels adds the visitor's click code (`tid` on your own traffic, `subid5` unless the link already set it). When the tracking snippet ([Step 8](#step-8-the-affiliate-tracking-snippet)) is on the page, it hands the visitor's Shoprail affiliate click to the buy link (`lc_x`) and ElasticFunnels passes it on, so Shoprail credits its affiliate. A visitor who arrived with a Shoprail affiliate link's `lc_click` token keeps it, and the visitor's own sub ids are kept as they are.
 
