@@ -25,9 +25,15 @@ the order jobs, `Members login` is the members area, `Course enrollment` is a co
 email, and `SMTP test` is the test button on the Emailing tab. Click a row to open its details:
 the delivery error, the message ID, the metadata and a link to the template with the version
 that was sent, for example `receipt · version 3`. **Show what was sent** opens that version's
-subject and body as they were written in the template, with the merge tags not filled in. The
-log does not keep the copy each recipient got (their name in the subject, for example) or the
-headers. Sends from before template versions existed show no version.
+subject and body as they were written in the template, with the merge tags not filled in.
+Sends from before template versions existed show no version.
+
+For emails sent over your brand's SMTP, **Show** under **E-mail as sent** opens the copy the recipient
+got: the subject, the HTML and the plain text with every merge tag filled in, and the message ID
+in its headers. ElasticFunnels keeps that copy for 30 days and then deletes it, so older sends,
+and sends from before this release, say it is not kept. Only people who can open your brand's logs can see it, and deleting a
+customer's data deletes their copies too. Sends through an email integration, campaign sends,
+and members-area login emails keep no copy; for those, the template version is what you have.
 
 Two different answers, two different problems:
 
