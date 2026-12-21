@@ -146,6 +146,8 @@ To make a product recurring:
 A subscription that starts with a trial period stays in **Trial** status, and the renewal runner only charges **Active** subscriptions, so it is never billed when the trial ends. Until this is fixed, sell subscriptions without a trial period (an intro price or stepped pricing works instead).
 </Warning>
 
+An intro price works the same way when the subscription is sold as a one-click upsell: the buyer pays the intro price when they accept, and the regular price from the first renewal on. A one-click upsell cannot charge $0, so an intro price of $0 on an upsell still charges the regular price on accept; set it to at least $1 there.
+
 #### Subscription tiers (optional)
 
 Products can expose **multiple subscription tiers** with different intervals and prices, for example good / better / best:
