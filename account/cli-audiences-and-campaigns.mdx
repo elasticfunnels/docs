@@ -58,6 +58,7 @@ ef campaigns email stats 17
 ```
 
 - **Audience:** `--audience <id>`, `--all-customers`, `--emails a@example.com,b@example.com`, `--emails-file list.txt` or `--crm-entity <id>`.
+- **Leave out buyers:** `--exclude-buyers` on `create` or `set` skips everyone who bought, checked right before each email. Add product codes to skip only their buyers: `--exclude-buyers sleep-gummies,sleep-gummies-3`. `--no-exclude-buyers` turns it off. The count in `audience-preview` still includes them.
 - **Who is left out:** `audience-preview` shows how many people will receive it and how many are excluded as suppressed (bounced, complained, unsubscribed), without consent (recorded as "no" at opt-in) or duplicates.
 - **Test first:** launch refuses until a test was sent. Tests go to one address and never touch the audience.
 - **Confirmation:** `launch` and `schedule` print the number of people who will receive it and stop. Run them again with `--yes` to send. In a terminal you can type the confirmation instead.

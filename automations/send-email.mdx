@@ -63,7 +63,8 @@ The checks run when the step sends, not when the run starts, so someone who unsu
 
 A skipped email is not a failure. The step finishes with `skipped` and the reason in its output, and the run goes
 on to the next step. The reason is `suppressed` when the address is on your suppression list, or `consent:`
-followed by the consent rule that refused it. If the consent data cannot be read at that moment, a
+followed by the consent rule that refused it. It is `purchased` when the automation is set to
+[exit when the person buys](/automations/exit-on-purchase) and they did. If the consent data cannot be read at that moment, a
 marketing email is skipped too, never sent unchecked. See the step's output in
 [Run history](/automations/run-history).
 

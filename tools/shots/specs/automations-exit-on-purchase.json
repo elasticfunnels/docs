@@ -1,0 +1,57 @@
+{
+  "out": "images/automations/exit-on-purchase.png",
+  "alt": "The settings of an automation with Exit when the person buys turned on, two products picked and Count older orders too turned on",
+  "capture": {
+    "path": "/{brand}/automations?id=21",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "waitFor": "[data-testid='product-codes.item']",
+    "fixtures": [
+      {
+        "url": "^/api/brands/{brand}/automations/21(\\?|$)",
+        "file": "tools/shots/fixtures/automation-exit-on-purchase/automation.json"
+      },
+      {
+        "url": "^/api/brands/{brand}/automations(\\?|$)",
+        "file": "tools/shots/fixtures/automation-exit-on-purchase/list.json"
+      },
+      {
+        "url": "^/api/brands/{brand}/products/options",
+        "file": "tools/shots/fixtures/automation-exit-on-purchase/products.json"
+      }
+    ],
+    "actions": [
+      {
+        "wait": 1500
+      }
+    ],
+    "crop": {
+      "x": 320,
+      "y": 10,
+      "width": 800,
+      "height": 520
+    }
+  },
+  "maxWidth": 700,
+  "calloutWidth": 220,
+  "annotations": [
+    {
+      "selector": "[data-testid='automations.form.exit-on-purchase']",
+      "title": "Turn it on",
+      "text": "Applies when you save, also to waiting runs"
+    },
+    {
+      "selector": "[data-testid='product-codes']",
+      "title": "Products",
+      "text": "Empty counts any product",
+      "side": "left"
+    },
+    {
+      "selector": "[data-testid='automations.form.exit-on-purchase-past']",
+      "title": "Older orders",
+      "text": "Also skips past buyers"
+    }
+  ]
+}

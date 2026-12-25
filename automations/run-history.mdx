@@ -82,6 +82,11 @@ Credentials such as API keys and tokens are removed from the error before it is 
 above, Klaviyo answered 401, which points at the API key on the Klaviyo integration: fix the key under
 **Apps** → **Integrations**, and the next run uses it.
 
+### When the person bought
+
+With [Exit when the person buys](/automations/exit-on-purchase) on, a run for someone who ordered ends at its next
+wait, and the steps after it never run. Someone who had already bought when the trigger fired gets no run at all.
+
 ### Failure emails
 
 When a step fails, the brand owner gets an email with the automation's name, the step, the error and the

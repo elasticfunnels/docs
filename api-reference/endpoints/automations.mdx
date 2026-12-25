@@ -111,6 +111,13 @@ POST /api/brands/{brand}/automations
   Automation name (max 255 chars)
 </ParamField>
 
+<ParamField body="exit_on_purchase" type="object">
+  End a run when its person buys. See [Exit when the person buys](/automations/exit-on-purchase).
+  - `enabled` (boolean, required)
+  - `product_codes` (array of strings, up to 100): only these products count. Empty counts any product
+  - `include_past` (boolean): also count orders placed before the run
+</ParamField>
+
 ```bash cURL
 curl -X POST https://app.elasticfunnels.io/api/brands/{brand_id}/automations \
   -H "EF-Access-Key: your_api_key_here" \
@@ -168,6 +175,13 @@ PUT /api/brands/{brand}/automations/{automation}
 
 <ParamField body="collection_code" type="string">
   Collection code to attach
+</ParamField>
+
+<ParamField body="exit_on_purchase" type="object">
+  End a run when its person buys. See [Exit when the person buys](/automations/exit-on-purchase).
+  - `enabled` (boolean, required)
+  - `product_codes` (array of strings, up to 100): only these products count. Empty counts any product
+  - `include_past` (boolean): also count orders placed before the run
 </ParamField>
 
 ---

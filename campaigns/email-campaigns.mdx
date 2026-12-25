@@ -52,6 +52,20 @@ at checkout, unsubscribed, bounced or complained." Buyers with no opt-in record,
 ClickBank or checkouts without the box, count as included. You are responsible for having permission to email
 the people you send to. How the box is recorded: [Privacy & consent](/pages/privacy-consent#checkout-email-opt-in).
 
+### Leave out people who bought
+
+<img src="/images/campaigns/email-exclude-buyers.png" alt="Email campaign, Audience step: Leave out people who bought turned on with one product picked" />
+
+Turn on **Leave out people who bought** to send only to people who have not ordered yet, for example the leads of a
+form collection. It works with every audience. Pick products to leave out only the buyers of those; with none picked,
+an order for any product counts.
+
+People are matched by email, right before their own email goes out, so someone who orders after you launch is skipped
+too. That is also why **Will receive this campaign** still includes buyers: the number who get the email is lower.
+A person who bought and was refunded still counts as a buyer. SMS campaigns do not have this option.
+
+For a sequence of emails, use an automation with [Exit when the person buys](/automations/exit-on-purchase).
+
 <Note>
 The suppression list and the opt-in record are checked again for each person at the moment their email goes
 out, so someone who unsubscribes from an earlier email after you launch is still skipped.

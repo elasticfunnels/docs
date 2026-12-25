@@ -1,0 +1,14 @@
+{
+  "id": 21,
+  "title": "Follow up after the form",
+  "status": "active",
+  "trigger_node_type": "triggers_on_new_collection_entry",
+  "exit_on_purchase": {
+    "enabled": true,
+    "product_codes": [
+      "sleep-gummies",
+      "sleep-gummies-3"
+    ],
+    "include_past": true
+  }
+}

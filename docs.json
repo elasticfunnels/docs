@@ -403,6 +403,7 @@
                   "automations/variables",
                   "automations/send-email",
                   "automations/send-sms",
+                  "automations/exit-on-purchase",
                   "automations/run-history"
                 ]
               },
