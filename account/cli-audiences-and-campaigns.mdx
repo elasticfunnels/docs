@@ -64,7 +64,7 @@ ef campaigns email stats 17
 - **Confirmation:** `launch` and `schedule` print the number of people who will receive it and stop. Run them again with `--yes` to send. In a terminal you can type the confirmation instead.
 - `ef campaigns email get 17` lists anything that still blocks sending, such as a missing sending account or marketing address.
 - **Opens and clicks** are counted on every sending account. `ef campaigns email webhook` shows which accounts also report deliveries and bounces, and saves the webhook key of one that doesn't yet (`--key-stdin`).
-- **Link domain:** `ef domains add click.example.com --for-email` puts the open pixel and tracked links on your own domain. See [Delivery Events](/emails/delivery-events).
+- **Link domain:** `ef domains add click.example.com --for-email` puts the open pixel and tracked links on your own domain. Creating, testing, scheduling or launching a campaign, and activating an automation that sends email, warns you when no live domain does this. The email still sends. See [Delivery Events](/emails/delivery-events).
 - **Automation emails:** `ef automations emails <id>` lists the same opens and clicks for the emails an automation sent.
 - `unschedule` puts a scheduled campaign back to draft. `cancel` stops one that is scheduled or sending.
 
