@@ -50,7 +50,9 @@ emails. A merchant can pick a different one on its **Email** tab (see
   provider's key is on [Email Sending Accounts](/emails/sending-accounts).
 - **Delivery stats** on each row says whether that account reports bounces and spam complaints
   back. An API account does this once its event webhook is set: click **Set up delivery stats**.
-  A plain SMTP server cannot, because it cannot say what happens after it accepts an email.
+  Mailgun over SMTP can too, with its [webhook key](/emails/delivery-events#mailgun-over-smtp-paste-the-webhook-key).
+  Other SMTP servers cannot, because they cannot say what happens after they accept an email. Opens and clicks
+  are counted on every account.
 - **Reload accounts** refreshes the list after you change an account somewhere else.
 
 With no account yet, the section says so. Fill in your SMTP server below or add an API account.

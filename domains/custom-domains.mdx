@@ -33,8 +33,26 @@ Each domain has one or more uses. Open **Domains**, click the edit icon on the d
 
 - **Funnel pages**: visitors open your funnel pages and checkouts on this domain.
 - **Tracking**: your tracking script and pixel load from this domain, so browsers treat them as first party.
+- **Email links**: the open pixel and tracked links in your campaign and automation emails use this domain.
 
 Keep at least one use checked.
+
+### Use your own domain for email links
+
+Links in your emails go through `app.elasticfunnels.io` until you set a domain for them. A name on the domain you
+send from, such as `click.example.com`, matches your sender and looks right to readers and spam filters.
+
+1. Open **Domains** and add `click.example.com`.
+2. At your DNS provider, add a **CNAME** record from `click` to `live.elasticfunnels.io`, plus the TXT record
+   shown for the domain. On Cloudflare, set the CNAME to **DNS only** (grey cloud).
+3. Edit the domain, open **Uses**, check **Email links** and save.
+
+New emails use it as soon as the domain is validated. Links in emails already sent keep working, so keep the domain
+connected.
+
+From the command line, `ef domains add click.example.com --for-email` does steps 1 and 3 and prints the record to
+add. `ef domains email-links` shows which domain is in use, and `ef domains email-links <domain>` switches to one you
+already have.
 
 ## Redirect www to your root domain (or the reverse)
 

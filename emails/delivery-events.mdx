@@ -10,6 +10,26 @@ it was delivered, opened, clicked, bounced, marked as spam, or the person unsubs
 Brevo, Resend and Amazon SES report these through a webhook on your account. Each account's page
 has a **Delivery events** card that shows whether its webhook is on.
 
+## Opens and clicks are counted on every account
+
+You don't need a webhook to see opens and clicks. ElasticFunnels adds its own open pixel and tracked links to
+every campaign and automation email, whichever account sends it, including your own SMTP server. UTM parameters
+stay on the links. When Mailgun, SendGrid, Postmark or Brevo already report a campaign's opens and clicks through
+a connected webhook, theirs are used and nothing is counted twice.
+
+- **Campaigns**: the campaign report and its recipients list.
+- **Automations**: open the automation's **Events** page and click **Emails**. You get totals per email step and
+  one row per email. Rows are kept for 180 days.
+- **Test sends** are not counted.
+
+Some mail apps load images on their own, and some block them, so treat opens as an estimate. Clicks are the
+firmer number.
+
+The pixel and links use `app.elasticfunnels.io` until you give the brand its own
+[email link domain](/domains/custom-domains#use-your-own-domain-for-email-links).
+
+Deliveries, bounces and spam complaints can only come from the provider. The rest of this page is about those.
+
 ## What each event changes
 
 | Event | Campaign email | Any other email | Suppression list |
@@ -108,12 +128,31 @@ ElasticFunnels only accepts SNS messages with a valid Amazon signature from a to
 AWS account as your access key. A topic in another AWS account is refused, even when it points at
 the right URL.
 
+## Mailgun over SMTP: paste the webhook key
+
+If your **SMTP host** is Mailgun (`smtp.mailgun.org` or `smtp.eu.mailgun.org`), Mailgun can report deliveries,
+bounces and complaints for it:
+
+1. In ElasticFunnels, open **Emails** → **Campaign settings** and click **Set up stats** on the SMTP account.
+   Copy the **Webhook URL**.
+2. In Mailgun, open **Sending** → **Webhooks**, choose the domain you send from, and add that URL for
+   **Delivered Messages**, **Permanent Failure**, **Spam Complaints** and **Unsubscribes**.
+3. Copy Mailgun's **HTTP webhook signing key** ([where to find it](/emails/provider-keys/mailgun#webhook-signing-key)),
+   paste it in ElasticFunnels and save.
+
+From the command line: `ef campaigns email webhook` prints the URL, and
+`pbpaste | ef campaigns email webhook brand_smtp:<id> --key-stdin` saves the key you copied.
+
+With bounces and complaints coming in, a campaign can also pause itself when they get too high. Any other SMTP
+server has no way to report them.
+
 ## In the campaign settings
 
 When you pick a sending account for a campaign, its delivery tracking card shows **Receiving
 events** once the webhook is on. For Postmark, Brevo, Resend and Amazon SES it shows **Not set up**
 otherwise, with an **Open account** link to the account page where the webhook is set up. A
-campaign sent without events still goes out. Its report then has no opens, clicks or bounces.
+campaign sent without events still goes out. Its report then has opens and clicks, but no deliveries, bounces or
+complaints.
 
 ## Related docs
 
