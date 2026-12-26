@@ -82,17 +82,19 @@ When your PayPal app can **vault** buyer wallets, the first PayPal payment also 
 
 | | With vaulting | Without vaulting |
 |---|---|---|
-| **Upsells** after a PayPal checkout | Charged to the saved PayPal wallet in one click, without leaving the funnel | The buyer is sent to PayPal to approve each upsell |
+| **Upsells** after a PayPal checkout | Charged to the saved PayPal wallet in one click, without leaving the funnel | The buyer goes to your checkout page to pay for the upsell by card |
 | **Subscriptions** paid with PayPal | Renewals are charged automatically to the saved wallet | The first payment works, but renewals cannot be charged |
 
-If a one-click upsell charge fails, the buyer is sent to PayPal to approve it instead of seeing a decline.
+If PayPal refuses a one-click upsell charge, the buyer goes to your checkout page to pay by card instead of seeing a decline. If PayPal does not confirm whether the charge went through, the buyer continues to the next step of the funnel, so they are never charged twice.
+
+These upsells always use the card checkout after a PayPal order: subscription products and [upsell forms](/products/upsell-forms) that ship to another address.
 
 ### Turning vaulting on
 
 Vaulting is a feature PayPal enables on your app. ElasticFunnels checks it every time you save the merchant. If it is off:
 
 - Checkout still works. Payments complete normally without vaulting.
-- One-click upsells fall back to the PayPal approval page, and subscription renewals cannot be charged until vaulting is on.
+- One-click upsells fall back to your card checkout, and subscription renewals cannot be charged until vaulting is on.
 
 To enable it, open your app in the PayPal Developer Dashboard and turn on **Save payment methods** (PayPal's vault feature) under the app's features. On Live accounts PayPal may need to approve it. Then save the PayPal merchant again so the check runs again.
 
