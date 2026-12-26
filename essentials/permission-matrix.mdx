@@ -36,6 +36,7 @@ This matrix is designed for brand owners and organization admins who need to bui
 | Configure or inspect integrations | `integrations.view` | Separate from fulfillment list visibility. |
 | Open Merchants settings | `merchants.view` | Needed for merchant settings and some merchant-dependent selectors. |
 | Open Products settings | `products.view` | Product management is separate from conversions/customers. |
+| Change the project's General settings (name, logo, favicon) | `brands.update` | The **Update** box on the **Brand Settings** row. Owners and Admins have it. Editors and Analysts don't, unless an owner ticks it. `ef favicon set` and `ef favicon clear` need it too. |
 | Open Pages | `pages.view` | Base pages access. |
 | Open Advanced pages tools | `pagecomponents.view`, `collections.view`, `trackingscripts.view`, `backendscripts.view`, `files.view`, and related page permissions | Advanced page tooling can depend on several permissions. |
 | Open Custom Reports | `reports.view` | In some UI contexts `analytics.view` may also appear; use the report-specific permission model when assigning roles. |

@@ -107,6 +107,8 @@ Projects that are not part of an organization can move domains between each othe
 
 From the command line: `ef domains move shop.example.com --to-brand "Main Store"` shows the same preview and asks before moving. Add `--with-pages` to move the pages too, or `--dry-run` to only see the preview.
 
+The command needs a key that reaches both projects: an [API key](/account/cli-and-api-keys#create-an-api-key) for **All projects I can access, now and later**, or one that can read and write in both. A folder connected with `ef init` in the browser works on one project only, so move the domain in the app instead.
+
 ## Disable a domain you no longer use
 
 When a domain stops being yours (it expired, moved to another host, or you replaced it), disable it instead of deleting it.

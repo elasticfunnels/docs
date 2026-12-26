@@ -141,6 +141,8 @@ ef init --api-key <your key>
 
 For a one-project key the CLI asks the server which project the key belongs to, so `--brand-id` is not needed. An all-projects key reaches every project you are assigned to (an organization member who is not assigned to a project can't open it in the app, and their key can't either), so bind each folder to one with `ef init --api-key <your key> --brand-id <id>`. You can also set the key in `$EF_API_KEY`.
 
+A key can copy pages, files and other items, or move a domain, only into a project it can write to. For anything else the answer is `403 key_out_of_scope`.
+
 **Revoke** stops a key at once and can't be undone.
 
 ### Older full-access keys
