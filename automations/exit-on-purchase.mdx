@@ -40,7 +40,9 @@ The older **Mailgun**, **SendGrid** and **Mailrelay** steps are covered by the f
   that limit.
 - **Products:** with products picked, an order counts when it contains at least one of them.
 - **Refunds and test orders:** a person who bought and was refunded still counts as a buyer, and so does a test order.
-- **Automations started by a purchase:** the order that started the run, and its upsells, do not end it. A later order does.
+- **Automations started by a purchase:** the order that started the run never ends it. Its upsells end it only when you
+  pick their products, so a follow-up that offers an upsell stops for a buyer who already took it. With no products
+  picked, upsells do not count and a later order does.
 
 ## Example: follow up on a form
 
