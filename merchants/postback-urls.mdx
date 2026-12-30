@@ -328,7 +328,7 @@ Upsell and rebill conversions inherit these values from the original purchase, s
 - **`subscription_renewal_failed`** - `order.subscription.retry_count` and `order.subscription.next_charge_at` reflect the dunning schedule, and `meta.payment_status` will typically be `failed` with a populated `order.subscription.decline_reason`.
 - **`subscription_cancel`** - `order.subscription.status` is `cancelled` and `order.subscription.cancel_reason` is filled when available.
 - **`shipped`** - fires the **first time** a tracking number is set on an order. `shipping.tracking_number`, `shipping.tracking_url`, and `shipping.carrier` are populated. We dedupe per order so you only get one `shipped` event.
-- **`abandon`** - `order.status` is `abandoned` and `customer` may be partially populated depending on how far the visitor got in checkout.
+- **`abandon`** - `order.status` is `abandoned` and `customer` may be partially populated depending on how far the visitor got in checkout. On an ElasticFunnels checkout it fires 45 to 60 seconds after the visitor's last activity, once they have entered an email or phone number. It does not fire when the same person has already paid within the last hour. Someone who pays a few minutes later can still trigger it, so add a wait and [Exit when the person buys](/automations/exit-on-purchase) before you contact them.
 - **`test`** - Postbacks fired from the **Send test** button or originating from a sandbox merchant set `test: true`. Use it to gate side effects in your handler.
 
 ## Example: minimal Express.js handler
