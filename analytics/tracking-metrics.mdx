@@ -303,6 +303,21 @@ description: "Detailed tracking metrics for user behavior, engagement, and funne
 
 Lowering or removing a quantity is not an add to cart, and quantity changes on the checkout page itself are not counted.
 
+### The small cards on the Analytics page
+
+Each small card under the four big ones has a grey line that puts its number in context:
+
+| Card | The line under it |
+|---|---|
+| Customers | Orders per customer |
+| AOV | The same revenue per order. AOV itself is per customer, so upsells raise it |
+| Add To Carts | Add to carts as a percentage of sessions |
+| Estimated Profit | Profit as a percentage of revenue |
+| Upsell Take % | Upsell orders out of all orders, without subscription renewals |
+| Upsell Sales | Revenue from those upsells |
+
+One session can add to cart more than once, so the add-to-cart percentage can go above 100%. A line stays empty when there is nothing to compare with, for example no sessions in the period.
+
 ### Top funnels card
 
 The **Top funnels** card on the Analytics page ranks funnels by page views. Next to Revenue, EPC, AOV, MOV and UOV, each row shows:
