@@ -100,6 +100,23 @@ Some template screens show example numbers in a personalized summary (for exampl
 
 To clear the mark, edit the block's content (replace the numbers with your own, for example a variable this quiz computes such as `[[score.total]]`, or reword it) and save. The badge and the warning go away and the block shows on the live quiz. Or delete the block.
 
+## See how active each quiz is
+
+<img src="/images/quizzes/list-activity.png" alt="The Quizzes list with entries, new entries in 24 hours and 7 days, a 14-day trend and the last entry" />
+
+The Quizzes list shows, for every quiz:
+
+| Column | What it shows |
+|---|---|
+| **Entries** | Visitors who answered at least one question |
+| **New 24h** | Entries in the last 24 hours |
+| **New 7 days** | Entries in the last 7 days. The percentage compares that with the 7 days before; hover it to see the earlier number |
+| **Last 14 days** | Entries per day, in your project's time zone. Hover the line for a day's count |
+| **Last entry** | When the latest answer came in |
+
+Each line is scaled to its own row, so it shows a trend and not which row is bigger. A dash means the counts could
+not be loaded; click the reload button to try again.
+
 ## Related
 
 - [Quiz blocks and answers](/quizzes/blocks-and-answers): loader timing, answer icons and descriptions, the header and progress bar, height and weight, variables, validation, pricing plans, the Back button and colours.
