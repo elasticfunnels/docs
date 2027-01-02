@@ -1,0 +1,31 @@
+{
+  "out": "images/crm/list-activity.png",
+  "alt": "The CRM list with entries, new entries in 24 hours and 7 days, a 14-day trend and the last entry for each entity",
+  "capture": {
+    "path": "/{brand}/crm",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "waitFor": "text=2,860",
+    "fixtures": [
+      {
+        "url": "^/api/brands/{brand}/crm/entities/activity",
+        "file": "tools/shots/fixtures/crm/entities-activity.json"
+      },
+      {
+        "url": "^/api/brands/{brand}/crm/entities(\\?|$)",
+        "file": "tools/shots/fixtures/crm/entities-list.json"
+      }
+    ],
+    "crop": {
+      "x": 257,
+      "y": 0,
+      "width": 1183,
+      "height": 520
+    }
+  },
+  "maxWidth": 900,
+  "calloutWidth": 230,
+  "annotations": []
+}

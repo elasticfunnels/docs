@@ -21,15 +21,21 @@ to the flow when you want to change it.
 
 ### Run counts on the Automations list
 
-<img src="/images/automations/list-run-counts.png" alt="The Automations list with Total runs, Success and Failed counts for the current billing period, and the Events link" />
+<img src="/images/automations/list-run-counts.png" alt="The Automations list with run totals for the billing period, runs in the last 7 days, a 14-day trend and the last run" />
 
 | Column | What it counts |
 |---|---|
 | **Total runs** | How many times the automation was triggered in the current billing period |
-| **Success** | Steps that ran without an error in that period |
+| **Succeeded** | Steps that ran without an error in that period |
 | **Failed** | Steps that failed in that period |
+| **Runs, 7 days** | How many times it was triggered in the last 7 days. The percentage compares that with the 7 days before; hover it to see the earlier number |
+| **Last 14 days** | Runs per day, in your project's time zone. Hover the line for a day's count |
+| **Last run** | When it was last triggered |
 
-Success and Failed count steps, so one run of a four-step automation adds four to them.
+Each line is scaled to its own automation, so it shows a trend and not which automation is busier.
+A dash means the counts could not be loaded; click the reload button to try again.
+
+Succeeded and Failed count steps, so one run of a four-step automation adds four to them.
 
 ## The Events list
 

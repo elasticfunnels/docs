@@ -1,0 +1,44 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "Wholesale leads",
+      "slug": "wholesale-leads",
+      "entity_mode": "crm",
+      "is_system": false,
+      "fields_count": 5,
+      "pipelines_count": 1
+    },
+    {
+      "id": 2,
+      "name": "Quiz answers",
+      "slug": "quiz-answers",
+      "entity_mode": "crm",
+      "is_system": false,
+      "fields_count": 7,
+      "pipelines_count": 1
+    },
+    {
+      "id": 3,
+      "name": "Store locations",
+      "slug": "store-locations",
+      "entity_mode": "data",
+      "is_system": false,
+      "fields_count": 6,
+      "pipelines_count": 0
+    },
+    {
+      "id": 4,
+      "name": "Affiliate requests",
+      "slug": "affiliate-requests",
+      "entity_mode": "crm",
+      "is_system": false,
+      "fields_count": 8,
+      "pipelines_count": 1
+    }
+  ],
+  "total": 4,
+  "current_page": 1,
+  "last_page": 1,
+  "per_page": 20
+}

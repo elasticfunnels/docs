@@ -1,6 +1,6 @@
 {
   "out": "images/automations/list-run-counts.png",
-  "alt": "The Automations list with Total runs, Success and Failed counts for the current billing period, and the Events link",
+  "alt": "The Automations list with run totals for the billing period, runs in the last 7 days, a 14-day trend and the last run",
   "capture": {
     "path": "/{brand}/automations",
     "viewport": {
@@ -9,6 +9,10 @@
     },
     "waitFor": "text=148",
     "fixtures": [
+      {
+        "url": "^/api/brands/{brand}/automations/activity",
+        "file": "tools/shots/fixtures/automation-runs/activity.json"
+      },
       {
         "url": "^/api/brands/{brand}/automations/summary-by-automation",
         "file": "tools/shots/fixtures/automation-runs/summary-by-automation.json"
@@ -22,7 +26,7 @@
       "x": 257,
       "y": 0,
       "width": 1183,
-      "height": 345
+      "height": 360
     }
   },
   "maxWidth": 900,
@@ -30,35 +34,24 @@
   "annotations": [
     {
       "box": [
-        698,
+        376,
         196,
-        84,
-        84
+        246,
+        106
       ],
-      "title": "Total runs",
-      "text": "Triggers in the current billing period",
+      "title": "Billing period",
+      "text": "Runs, and steps that succeeded or failed",
       "side": "left"
     },
     {
       "box": [
-        808,
-        198,
-        142,
-        36
+        631,
+        196,
+        345,
+        106
       ],
-      "title": "Success and Failed",
-      "text": "Steps that ran in the same period",
-      "side": "right"
-    },
-    {
-      "box": [
-        966,
-        244,
-        200,
-        40
-      ],
-      "title": "Events",
-      "text": "Opens this automation's run history",
+      "title": "Recent activity",
+      "text": "Last 7 days, a 14-day trend and the last run",
       "side": "right"
     }
   ]

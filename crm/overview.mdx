@@ -121,6 +121,23 @@ RemoveCrmRelation({
 
 Pipelines represent workflows (CRM mode only). Each pipeline contains ordered stages with optional colors and semantic statuses (e.g. `won`, `lost`, `active`). Entries move through stages as they progress.
 
+## See how active each entity is
+
+<img src="/images/crm/list-activity.png" alt="The CRM list with entries, new entries in 24 hours and 7 days, a 14-day trend and the last entry for each entity" />
+
+The CRM list shows, for every entity:
+
+| Column | What it shows |
+|---|---|
+| **Entries** | All entries stored in it |
+| **New 24h** | Entries created in the last 24 hours |
+| **New 7 days** | Entries created in the last 7 days. The percentage compares that with the 7 days before; hover it to see the earlier number |
+| **Last 14 days** | New entries per day, in your project's time zone. Hover the line for a day's count |
+| **Last entry** | When the newest entry was created |
+
+Each line is scaled to its own entity, so it shows a trend and not which entity is bigger. A dash means the
+counts could not be loaded; click the reload button to try again.
+
 ## Import entries from a file
 
 Start a CRM object from a spreadsheet: open the object, go to **Entries** and click **Import file**. On an object with no fields yet, this is the main button and the page says so.
